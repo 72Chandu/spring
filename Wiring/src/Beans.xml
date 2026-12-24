@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Product 1: Setter Injection -->
+    <bean id="product1" class="com.epam.Product">
+        <property name="productId" value="101"/>
+        <property name="productName" value="Laptop"/>
+    </bean>
+
+    <!-- Product 2: Setter Injection -->
+    <bean id="product2" class="com.epam.Product">
+        <property name="productId" value="102"/>
+        <property name="productName" value="Mouse"/>
+    </bean>
+
+    <!-- Cart: Constructor Injection -->
+    <bean id="cart" class="com.epam.Cart">
+
+        <constructor-arg index="0" value="201"/>
+
+        <constructor-arg index="1">
+            <list>
+                <ref bean="product1"/>
+                <ref bean="product2"/>
+            </list>
+        </constructor-arg>
+
+    </bean>
+
+    <!-- Order: Constructor Injection -->
+    <bean id="order" class="com.epam.Order">
+
+        <constructor-arg index="0" value="301"/>
+        <constructor-arg index="1" value="Chandra"/>
+        <constructor-arg index="2" ref="cart"/>
+
+    </bean>
+
+</beans>
