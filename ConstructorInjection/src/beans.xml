@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!-- bean definitions here -->
+
+<!--    for empty bean must need default constructor if not then: BeanCreationException-->
+    <bean id="doctor1" class="com.epam.Doctor"></bean>
+
+<!--    fo this single parameter constructor is in doctor-->
+    <bean id="doctor2" class="com.epam.Doctor">
+        <constructor-arg value="1"></constructor-arg>
+    </bean>
+
+    <!-- parameter constructor is in doctor  must be in same order as in constructor otherwise:UnsatisfiedDependencyException -->
+    <bean id="doctor3" class="com.epam.Doctor">
+        <constructor-arg value="sohan"></constructor-arg>
+        <constructor-arg value="1"></constructor-arg>
+    </bean>
+
+
+    <bean id="patient1" class="com.epam.Patient">
+        <constructor-arg value="raj"/>
+        <constructor-arg>
+            <list>
+                <value>dedf</value>
+                <value>ded3</value>
+                <value>ded4</value>
+            </list>
+        </constructor-arg>
+        <constructor-arg>
+            <set>
+                <value>lever pain</value>
+                <value>head pain</value>
+            </set>
+        </constructor-arg>
+        <constructor-arg>
+            <map>
+                <entry key="x" value="12"/>
+                <entry key="y" value="1"/>
+            </map>
+<!--            doctor is injected in patient-->
+        </constructor-arg>
+        <constructor-arg ref="doctor3"/>
+    </bean>
+</beans>
